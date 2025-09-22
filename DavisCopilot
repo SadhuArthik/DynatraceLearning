@@ -1,0 +1,34 @@
+Davis co-pilot :
+
+- Uses retrival augumented Generation -> It means it uses our logs, contexts and other things in our environment in order to provide best possible solution but it won't store for future trainings.
+
+- Models can sometimes behave inaccurately, incompletely, or unreliably. 
+
+Mainly on three types :
+
+nl2dql - To generate human text to DQL in notebook and Dashboards  
+dql2nl - Explain an DQL query in notebooks and dashboards
+conversation recommendar - DavisCopilot chat
+
+
+- CoPilot by default enable at the account level and admin can have capabilities to modify at the environment level as well.
+- Settings - Dynatrace service settings - Davis CoPilot
+
+There will be three main option 
+
+- Enable Dynatrace co-pilot(Also we need to add the policies to iam at user level in order to use this feature)
+- Document suggestion : This will helps to share the relevant notebooks and dahsboards available in your environment for suggestions if any problems exists in order to reduce MTTR.
+      -> DT uses to index all the documents and that document need to be publicly available at env level.
+      -> This will index at the environment level
+      -> It uses sematic vector indexing to index the documents shared within env. Copilot automatically compares the problems description            with the indexed documents to provide the best
+
+- Enable environment-aware queries:
+     -> It will store our data like metrics, logs and spans in order to provide the best possible solutions.
+     -> It uses data complete structure of our environment data.
+     -> It stores this data using sematic index at the tenant only. it generally took 24 hrs in order to index the data.
+
+This will requires 24 hours to index the complete data.
+ 
+
+
+
